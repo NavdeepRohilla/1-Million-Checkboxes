@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>1 Million Checkboxes Challenge</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="page-shell">
+        <section class="hero">
+            <div class="hero-header">
+                <div>
+                    <h1 class="hero-title">1 Million Checkboxes Challenge</h1>
+                    <p class="hero-copy">Click to claim checkboxes in real time. Login or register to protect your picks
+                        and watch the shared board update instantly as others mark boxes.</p>
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="auth-row">
+                    <input id="user" class="auth-input" placeholder="Username" autocomplete="username">
+                    <div class="password-wrapper">
+                        <input id="pass" class="auth-input" type="password" placeholder="Password"
+                            autocomplete="current-password">
+                        <button class="password-toggle" type="button" onclick="togglePassword()"
+                            aria-label="Toggle password visibility">👁️</button>
+                    </div>
+                    <div class="button-row">
+                        <button class="button button-primary" onclick="auth('login')">Login</button>
+                        <button class="button button-secondary" onclick="auth('register')">Register</button>
+                        <button class="button button-danger" onclick="logout()">Logout</button>
+                    </div>
+                </div>
+                <div class="status-box">
+                    <div>
+                        <div class="status-label">Current status</div>
+                        <div id="status" class="status-value">Not logged in</div>
+                    </div>
+                    <div class="status-label">Tip: refresh after authentication if needed.</div>
+                </div>
+            </div>
+        </section>
+
+        <section class="container-shell">
+            <div class="status-box" style="justify-content: space-between; gap: 12px;">
+                <div>
+                    <div class="status-label">Grid view</div>
+                    <div class="status-value">Scroll to load more checkboxes</div>
+                </div>
+                <div class="status-label">Each claimed box is locked.</div>
+            </div>
+
+            <div id="container"></div>
+            <h1 class="project-owner-details"> Rupesh Pradhan 1 Million Checkboxes Challenge</h1>
+        </section>
+    </div>
+
+    <div id="notification" class="notification"></div>
+    <div id="loading" class="loading-overlay hidden">
+        <div class="loader"></div>
+        <span id="loading-text">Loading…</span>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
